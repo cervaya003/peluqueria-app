@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+/* Los valores reales llegan en tiempo de ejecución desde el tema guardado (src/core/theme.js). */
+@theme inline {
+  --color-background: var(--site-background, #f6f1ea);
+  --color-surface: var(--site-surface, #ffffff);
+  --color-foreground: var(--site-text, #1c1b19);
+  --color-muted: var(--site-muted, #6e6a63);
+  --color-primary: var(--site-primary, #b8864b);
+  --color-on-primary: var(--site-primary-text, #ffffff);
+  --color-accent: var(--site-accent, #80551f);
+  --color-accent-soft: var(--site-accent-soft, #eadbc6);
+  --color-inverse: var(--site-inverse, #1c1b19);
+  --color-on-inverse: var(--site-inverse-text, #f6f1ea);
+
+  --font-heading: var(--site-font-heading, ui-sans-serif, system-ui, sans-serif);
+  --font-body: var(--site-font-body, ui-sans-serif, system-ui, sans-serif);
+
+  --radius-card: var(--site-radius, 0.75rem);
+  --radius-button: var(--site-button-radius, 999px);
+}
+
+@theme {
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.4s ease-out both;
+  --animate-sheet-up: sheet-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-stamp: stamp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-step-next: step-next 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-step-back: step-back 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-header-in: header-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Sello de la tarjeta de lealtad: cae y rebota como un sello de goma. */
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      transform: scale(1.8) rotate(-18deg);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(0.92) rotate(4deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes step-next {
+    from {
+      opacity: 0;
+      transform: translateX(1.5rem);
+    }
+  }
+
+  @keyframes step-back {
+    from {
+      opacity: 0;
+      transform: translateX(-1.5rem);
+    }
+  }
+
+  @keyframes header-in {
+    from {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-background font-body text-foreground;
+    background-image: var(--site-background-image, none);
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    @apply bg-primary/25;
+  }
+
+  /* Los campos usan 16px en celular: con menos, iOS hace zoom al enfocarlos. */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+@utility btn-primary {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-button bg-primary px-6 text-sm font-semibold tracking-wide text-on-primary shadow-[0_8px_24px_-6px_color-mix(in_srgb,var(--color-primary)_55%,transparent)] transition duration-200 hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none;
+}
+
+@utility btn-secondary {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-button border-[1.5px] border-foreground px-6 text-sm font-semibold text-foreground transition duration-200 hover:bg-foreground hover:text-background active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50;
+}
+
+@utility btn-soft {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-button bg-accent-soft px-5 text-sm font-semibold text-foreground transition duration-200 hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+}
+
+@utility btn-ghost-inverse {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-button bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20 active:scale-[0.98];
+}
+
+/* Etiquetas en mayúsculas espaciadas (MXN, 45 MIN, CATEGORÍAS). */
+@utility kicker {
+  @apply text-[11px] font-bold tracking-[0.14em] uppercase;
+}
+
+/* Tarjeta: superficie con borde sutil y sombra baja (estilo «plato»). */
+@utility plate {
+  @apply rounded-card border border-foreground/8 bg-surface shadow-[0_4px_16px_-2px_rgb(0_0_0/0.05)];
+}
+
+@utility chip {
+  @apply inline-flex h-9 shrink-0 items-center gap-1.5 rounded-button border border-foreground/10 bg-background px-4 text-sm font-medium whitespace-nowrap text-muted transition hover:border-foreground/30 hover:text-foreground aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background;
+}
+
+@utility field {
+  @apply h-12 w-full rounded-[min(var(--radius-card),0.75rem)] border-[1.5px] border-foreground/15 bg-surface px-4 text-foreground transition outline-none placeholder:text-muted/60 focus:border-foreground focus:ring-0 aria-[invalid=true]:border-red-600;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Espacio para que la barra inferior no tape el contenido (y el área segura del iPhone). */
+@utility pb-dock {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+}
+
+/* ── Plantillas ─────────────────────────────────────────────────────────────────────────────────
+   Mismos datos y componentes; cada plantilla cambia el acomodo (en los componentes). La Noir, además,
+   oscurece toda la paleta (src/core/theme.js). La plantilla activa queda en <html data-template="…">. */
+
+/* ── Aparición al hacer scroll (src/site/reveal.js) ───────────────────────────────────────────── */
+:root {
+  --reveal-duration: 0.8s;
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-from: translate3d(0, 1.5rem, 0);
+  --reveal-from-above: translate3d(0, -1rem, 0);
+}
+
+.reveal-ready [data-reveal] {
+  transition-property: opacity, transform;
+  transition-duration: var(--reveal-duration);
+  transition-timing-function: var(--reveal-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: var(--reveal-from);
+}
+
+.reveal-ready [data-reveal][data-reveal-side="above"]:not(.is-revealed) {
+  transform: var(--reveal-from-above);
+}
+
+/* Comparador antes/después: la foto «después» se recorta según --split (0-100). */
+.before-after {
+  --split: 50;
+}
+
+.before-after .after-layer {
+  clip-path: inset(0 0 0 calc(var(--split) * 1%));
+}
+
+.before-after .handle {
+  left: calc(var(--split) * 1%);
+}
+
+/* Grano sutil de papel en las secciones oscuras. */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* En la vista previa del admin la página se redibuja al escribir: sin animaciones de entrada. */
+.is-preview :is(.animate-fade-up, .animate-header-in, .animate-pop, .animate-stamp) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
